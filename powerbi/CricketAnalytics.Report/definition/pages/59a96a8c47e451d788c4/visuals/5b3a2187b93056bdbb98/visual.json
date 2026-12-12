@@ -1,0 +1,231 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "5b3a2187b93056bdbb98",
+  "position": {
+    "x": 24,
+    "y": 316,
+    "width": 884,
+    "height": 570,
+    "z": 11,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Run scorers'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173B45'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_player"
+                    }
+                  },
+                  "Property": "player_name"
+                }
+              },
+              "queryRef": "dim_player.player_name",
+              "nativeQueryRef": "player_name",
+              "displayName": "player name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_phase"
+                    }
+                  },
+                  "Property": "Runs"
+                }
+              },
+              "queryRef": "dim_phase.Runs",
+              "nativeQueryRef": "Runs",
+              "displayName": "Runs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_phase"
+                    }
+                  },
+                  "Property": "Batting Innings"
+                }
+              },
+              "queryRef": "dim_phase.Batting Innings",
+              "nativeQueryRef": "Batting Innings",
+              "displayName": "Batting Innings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_phase"
+                    }
+                  },
+                  "Property": "Balls Faced"
+                }
+              },
+              "queryRef": "dim_phase.Balls Faced",
+              "nativeQueryRef": "Balls Faced",
+              "displayName": "Balls Faced"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_phase"
+                    }
+                  },
+                  "Property": "Strike Rate"
+                }
+              },
+              "queryRef": "dim_phase.Strike Rate",
+              "nativeQueryRef": "Strike Rate",
+              "displayName": "Strike Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_phase"
+                    }
+                  },
+                  "Property": "Batting Average"
+                }
+              },
+              "queryRef": "dim_phase.Batting Average",
+              "nativeQueryRef": "Batting Average",
+              "displayName": "Batting Average"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_phase"
+                    }
+                  },
+                  "Property": "Boundary %"
+                }
+              },
+              "queryRef": "dim_phase.Boundary %",
+              "nativeQueryRef": "Boundary %",
+              "displayName": "Boundary %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_phase"
+                    }
+                  },
+                  "Property": "Dot Ball % (batting)"
+                }
+              },
+              "queryRef": "dim_phase.Dot Ball % (batting)",
+              "nativeQueryRef": "Dot Ball % (batting)",
+              "displayName": "Dot Ball % (batting)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_phase"
+                  }
+                },
+                "Property": "Runs"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,402 @@
+/// Cricsheet fact delivery. See the described fields for grain and scorecard rules.
+table 'fact_delivery'
+	lineageTag: 5c7768d0-96fc-5664-bf2e-60ad4e615d34
+
+	/// Cricsheet match identifier from the source JSON file name.
+	column 'match_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: match_id
+		lineageTag: 663db040-4f43-5a7e-9ecb-8b41ed15776e
+		isHidden
+
+	/// Path to this record in the original complete match JSON document.
+	column 'json_path'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: json_path
+		lineageTag: a8047963-de48-5d49-92c5-aef1e73123a9
+		isHidden
+
+	/// Identifier of the Azure SQL load batch that supplied the source document.
+	column 'source_batch'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_batch
+		lineageTag: f8289f92-0b2b-5d65-9e3b-d8da560f27c7
+		isHidden
+
+	/// Source competition code: IPL or men T20 internationals.
+	column 'competition'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: competition
+		lineageTag: 490e358d-6f83-5b76-9dc7-4b8cbc7638ab
+		isHidden
+
+	/// Season label exactly as supplied by Cricsheet, retained as text.
+	column 'season'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: season
+		lineageTag: 5adca071-ebc4-5126-ba56-533f8da31590
+		isHidden
+
+	/// First recorded calendar date of the match, in ISO date form.
+	column 'match_date'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: match_date
+		lineageTag: c81e2f4a-be8e-5e45-826d-389dfc56b152
+		isHidden
+
+	/// Canonical venue register identifier, or stable hash when not registered.
+	column 'venue_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_id
+		lineageTag: f3242889-c3bc-5d44-8c46-44f49f360141
+		isHidden
+
+	/// Canonical venue name from the downloaded Cricsheet venue register.
+	column 'venue_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_name
+		lineageTag: bc81a5e2-6989-5ed2-b709-0a91d39f25b7
+		isHidden
+
+	/// Venue spelling exactly as recorded in the source match.
+	column 'venue_original'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_original
+		lineageTag: 19e91dd4-0ada-572a-9766-d891bc9e4fdf
+		isHidden
+
+	/// City recorded in the source match; empty when not supplied.
+	column 'city'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+		lineageTag: b540089e-f2ac-55f4-9b64-dce7f422a86a
+		isHidden
+
+	/// First team in the source team list, not necessarily the team batting first.
+	column 'team1'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team1
+		lineageTag: ef835204-4b01-5d2a-8ffe-6730c30c6c38
+		isHidden
+
+	/// Second team in the source team list.
+	column 'team2'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team2
+		lineageTag: fa49dd43-7438-535a-b1d4-c515052ea4d7
+		isHidden
+
+	/// Number of legal balls in one over according to the source match.
+	column 'balls_per_over'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: balls_per_over
+		lineageTag: 1511fbf6-fe7a-573a-aa04-45aa49455a3b
+		isHidden
+
+	/// One-based position of the innings in the source match document.
+	column 'innings_number'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: innings_number
+		lineageTag: 48b89506-2fee-5042-803d-bcb318852ce2
+		isHidden
+
+	/// True for a tie-break super-over innings.
+	column 'is_super_over'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_super_over
+		lineageTag: 3c396a55-d715-5413-9941-17c34a151787
+		isHidden
+
+	/// Team batting in this innings.
+	column 'batting_team'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: batting_team
+		lineageTag: a5d503e9-a11a-548f-9e36-0f877df744ec
+		isHidden
+
+	/// Team bowling in this innings.
+	column 'bowling_team'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bowling_team
+		lineageTag: a4d8d484-470a-5c7a-b654-6b6091dbdf1e
+		isHidden
+
+	/// Stable key of match, innings, over, ball and sequence.
+	column 'delivery_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_id
+		lineageTag: 24eea5af-34c9-52d3-aaa7-5a5a37def08b
+		isHidden
+
+	/// One-based over number within the innings.
+	column 'over_number'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: over_number
+		lineageTag: 837b1765-0eed-51a0-bace-2d405755fb83
+		isHidden
+
+	/// Next legal ball position within the over; illegal deliveries can share it.
+	column 'ball_number'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ball_number
+		lineageTag: 135bb1d3-7bbf-5f99-8700-0d06086ec11d
+		isHidden
+
+	/// One-based actual delivery sequence within the source over.
+	column 'sequence'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sequence
+		lineageTag: 1c87645f-14f0-561d-bdd2-5299fb39a616
+		isHidden
+
+	/// Powerplay for overs 1–6; Middle for 7–15; Death for 16–20.
+	column 'phase'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phase
+		lineageTag: 5c7db988-4056-57de-bbf8-f7519fc031e0
+		isHidden
+
+	/// Cricsheet identifier of the striker facing this delivery.
+	column 'batter_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: batter_id
+		lineageTag: de1a7620-7a2c-5b90-9b0d-7b925727c272
+		isHidden
+
+	/// Cricsheet identifier of the bowler delivering this ball.
+	column 'bowler_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bowler_id
+		lineageTag: 96748278-1e49-5858-9e17-61cd38d90320
+		isHidden
+
+	/// Cricsheet identifier of the batter at the non-striker end.
+	column 'non_striker_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: non_striker_id
+		lineageTag: 49fee930-f41d-551d-8d89-16644562ea6b
+		isHidden
+
+	/// Striker name as recorded on this delivery.
+	column 'batter_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: batter_name
+		lineageTag: f8278090-b96f-5e6b-93da-b2982158083a
+		isHidden
+
+	/// Bowler name as recorded on this delivery.
+	column 'bowler_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bowler_name
+		lineageTag: 1113aaa8-eb8e-5df2-880c-0d321899c32c
+		isHidden
+
+	/// Runs off the bat on this delivery.
+	column 'batter_runs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: batter_runs
+		lineageTag: 34a02214-2e28-53a7-84ad-47b6477c3b6a
+		isHidden
+
+	/// All extras recorded in the delivery runs object.
+	column 'extras_runs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: extras_runs
+		lineageTag: 351f99d5-79f2-54d4-aa44-74eaa9c29f7c
+		isHidden
+
+	/// Total runs including extras; at match grain also includes innings penalty awards.
+	column 'total_runs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: total_runs
+		lineageTag: 63f0e6a7-5a9d-567b-ab12-732030906c0d
+		isHidden
+
+	/// Wides runs recorded at this row grain.
+	column 'wides'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: wides
+		lineageTag: 6af3ab10-f454-5c5a-b4c0-af7c8521b761
+		isHidden
+
+	/// Noballs runs recorded at this row grain.
+	column 'noballs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: noballs
+		lineageTag: 0f9f258d-23de-585c-a586-8118ff32155a
+		isHidden
+
+	/// Byes runs recorded at this row grain.
+	column 'byes'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: byes
+		lineageTag: 99a759c6-86e0-5ba4-bb0e-96309ecd1699
+		isHidden
+
+	/// Legbyes runs recorded at this row grain.
+	column 'legbyes'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: legbyes
+		lineageTag: 5ab73bd5-79de-5123-93fa-94d51788a930
+		isHidden
+
+	/// Penalty runs recorded at this row grain.
+	column 'penalty'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: penalty
+		lineageTag: 0dce9912-6440-5ba7-8c46-ddcbfa12b014
+		isHidden
+
+	/// True when the delivery is neither a wide nor a no-ball.
+	column 'is_legal_ball'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_legal_ball
+		lineageTag: 952e6c45-83f9-5765-be1c-6b83d8fce3d3
+		isHidden
+
+	/// True when wides are recorded on the delivery.
+	column 'is_wide'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_wide
+		lineageTag: 562646e8-3bb7-5a8e-89ab-708ae812965b
+		isHidden
+
+	/// True when no-ball extras are recorded on the delivery.
+	column 'is_noball'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_noball
+		lineageTag: e1687503-6be6-578a-b573-1fb2b1e043e8
+		isHidden
+
+	/// True when bye extras are recorded on the delivery.
+	column 'is_bye'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_bye
+		lineageTag: ed6ef90c-0729-53bb-9500-526dcdd78a42
+		isHidden
+
+	/// True when leg-bye extras are recorded on the delivery.
+	column 'is_legbye'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_legbye
+		lineageTag: 9953fffd-6dc0-54f9-9271-55a4c85f623b
+		isHidden
+
+	/// True for four runs off the bat unless marked as non-boundary runs.
+	column 'is_four'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_four
+		lineageTag: 962f28f4-2eb0-5845-82f0-0a016f592b20
+		isHidden
+
+	/// True for six runs off the bat unless marked as non-boundary runs.
+	column 'is_six'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_six
+		lineageTag: a9851766-b8bb-5b26-814a-94d9710398bf
+		isHidden
+
+	/// True when the source explicitly marks bat runs as not from a boundary.
+	column 'is_non_boundary'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_non_boundary
+		lineageTag: 8ab189b6-f2c1-5c69-8dc9-4b7bb956c850
+		isHidden
+
+	/// True when no total runs, including extras, are recorded on the delivery.
+	column 'is_dot_ball'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_dot_ball
+		lineageTag: 351fefbc-e96f-5444-9904-b84e4f9bd321
+		isHidden
+
+	/// True for a faced non-wide delivery with no runs off the bat.
+	column 'is_batting_dot'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_batting_dot
+		lineageTag: 55976482-20d2-5377-a8d7-14cdbb0dfd3b
+		isHidden
+
+	/// Faced legal deliveries plus no-balls; wides excluded.
+	column 'balls_faced'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: balls_faced
+		lineageTag: 16e5e77f-33b8-5420-ac45-1bfb7c617ddd
+		isHidden
+
+	/// Bat runs plus wides and no-balls; byes and leg byes excluded.
+	column 'runs_conceded'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: runs_conceded
+		lineageTag: 20eabbab-bccb-55cb-8b22-be5f60171ff8
+		isHidden
+
+	/// Times out, excluding retired hurt. At batting innings grain belongs to player out.
+	column 'dismissals'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: dismissals
+		lineageTag: 7e6ba7bb-9a4e-5bb5-93c0-5f29677dbbbf
+		isHidden
+
+	/// Wickets credited to the bowler; run outs, retired and obstruction excluded.
+	column 'bowler_wickets'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: bowler_wickets
+		lineageTag: cd12942a-100e-5062-adff-101f5e565a32
+		isHidden
+
+	partition 'fact_delivery' = entity
+		mode: directLake
+		source
+			entityName: fact_delivery
+			schemaName: dbo
+			expressionSource: GoldSource

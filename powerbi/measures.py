@@ -1,0 +1,50 @@
+"""Described scorecard measures. Ratios use aggregate numerators/denominators."""
+def measures():
+    rows=[]
+    def add(name,expression,description,folder,fmt='#,##0'):
+        rows.append(dict(name=name,expression=expression,description=description,displayFolder=folder,formatString=fmt))
+    regular='fact_delivery[is_super_over] = FALSE()'
+    def bat(expression):return 'CALCULATE('+expression+', '+regular+')'
+    def bowl(expression):return 'CALCULATE('+expression+', '+regular+', CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))'
+    add('Runs',bat('SUM(fact_delivery[batter_runs])'),'Runs off the bat in regular innings; super-over runs are excluded.','Batting')
+    add('Balls Faced',bat('SUM(fact_delivery[balls_faced])'),'Legal balls plus no-balls faced. Wides are excluded. Regular innings only.','Batting')
+    add('Strike Rate','DIVIDE([Runs],[Balls Faced])*100','Runs divided by balls faced, multiplied by 100; blank if no balls faced.','Batting','0.00')
+    add('Batting Innings','COUNTROWS(fact_batting_innings)','Batting appearances including a non-striker who never faced a ball. Super overs excluded.','Batting')
+    add('Dismissals','SUM(fact_batting_innings[dismissals])','Times the selected batter was out; retired hurt is not a dismissal. Full-innings grain.','Batting')
+    add('Batting Average','DIVIDE([Runs],[Dismissals])','Runs per dismissal; blank when there are no dismissals. Full-innings denominator.','Batting','0.00')
+    add('Fours',bat('SUMX(fact_delivery,INT(fact_delivery[is_four]))'),'Deliveries with four runs off the bat, excluding super overs.','Batting')
+    add('Sixes',bat('SUMX(fact_delivery,INT(fact_delivery[is_six]))'),'Deliveries with six runs off the bat, excluding super overs.','Batting')
+    add('Boundary %','DIVIDE([Fours]*4+[Sixes]*6,[Runs])','Runs from fours and sixes divided by all runs off the bat.','Batting','0.00%')
+    add('Dot Ball % (batting)',bat('DIVIDE(SUMX(fact_delivery,INT(fact_delivery[is_batting_dot])),SUM(fact_delivery[balls_faced]))'),'Faced balls with no bat runs divided by balls faced; wides excluded. Byes can be batting dots.','Batting','0.00%')
+    add('Runs Conceded',bowl('SUM(fact_delivery[runs_conceded])'),'Bat runs plus wides and no-balls. Byes, leg byes and penalty runs excluded. Regular innings only.','Bowling')
+    add('Legal Balls',bowl('SUMX(fact_delivery,INT(fact_delivery[is_legal_ball]))'),'Deliveries excluding wides and no-balls. Regular innings only.','Bowling')
+    add('Overs Bowled','FORMAT(INT([Legal Balls]/6),"0")&"."&FORMAT(MOD([Legal Balls],6),"0")','Display of completed overs and remaining legal balls, not a decimal number of overs.','Bowling','')
+    add('Economy','DIVIDE([Runs Conceded],[Legal Balls]/6)','Runs conceded per six legal balls; excludes byes and leg byes.','Bowling','0.00')
+    add('Bowler Wickets',bowl('SUM(fact_delivery[bowler_wickets])'),'Bowler-credited wickets; run outs, retired dismissals and obstructing the field are excluded.','Bowling')
+    add('Bowling Average','DIVIDE([Runs Conceded],[Bowler Wickets])','Runs conceded per bowler wicket; blank if no wickets.','Bowling','0.00')
+    add('Bowling Strike Rate','DIVIDE([Legal Balls],[Bowler Wickets])','Legal balls per bowler wicket; blank if no wickets.','Bowling','0.00')
+    add('Dot Ball % (bowling)',bowl('DIVIDE(SUMX(FILTER(fact_delivery,fact_delivery[is_legal_ball]),INT(fact_delivery[is_dot_ball])),SUMX(fact_delivery,INT(fact_delivery[is_legal_ball])))'),'Legal deliveries with no total runs divided by legal deliveries.','Bowling','0.00%')
+    add('Wides',bowl('SUM(fact_delivery[wides])'),'Runs charged as wides in regular innings.','Bowling')
+    add('No-balls',bowl('SUM(fact_delivery[noballs])'),'Runs charged as no-balls in regular innings.','Bowling')
+    add('Byes',bowl('SUM(fact_delivery[byes])'),'Bye runs; not charged to the bowler.','Bowling')
+    add('Leg byes',bowl('SUM(fact_delivery[legbyes])'),'Leg-bye runs; not charged to the bowler.','Bowling')
+    team_scope='FILTER(fact_match, NOT ISFILTERED(dim_team[team_name]) || fact_match[team1] IN VALUES(dim_team[team_name]) || fact_match[team2] IN VALUES(dim_team[team_name]))'
+    add('Matches','COUNTROWS('+team_scope+')','Matches played. No-results are included here and counted separately as No Results.','Matches')
+    add('Head-to-head Matches',bat('DISTINCTCOUNT(fact_delivery[match_id])'),'Distinct matches with a regular delivery for the batting and bowling team pair.','Matches')
+    add('No Results','CALCULATE([Matches],fact_match[is_no_result]=TRUE())','Matches recorded as no result or abandoned.','Matches')
+    add('Result Matches','CALCULATE([Matches],fact_match[is_no_result]=FALSE())','Matches with a result; ties remain in the denominator.','Matches')
+    add('Wins','IF(HASONEVALUE(dim_team[team_name]),CALCULATE(COUNTROWS(fact_match),TREATAS(VALUES(dim_team[team_name]),fact_match[winner]),fact_match[is_tie]=FALSE(),fact_match[is_no_result]=FALSE()))','Wins for one selected team. Ties are not wins even if a super over decides the match.','Matches')
+    add('Win %','DIVIDE([Wins],[Result Matches])','Selected team wins divided by matches with a result. Excludes no-results and abandoned; ties count as not won.','Matches','0.00%')
+    add('Wickets',bat('SUM(fact_delivery[dismissals])'),'All dismissals except retired hurt, in regular innings; includes run outs.','Matches')
+    add('Innings Penalty Runs','VAR matches = VALUES(fact_delivery[match_id]) VAR teams = VALUES(fact_delivery[batting_team]) RETURN IF(ISFILTERED(dim_phase[phase]) || ISFILTERED(fact_delivery[phase]) || ISFILTERED(fact_delivery[over_number]) || ISCROSSFILTERED(dim_player[player_id]) || ISFILTERED(fact_delivery[batter_id]) || ISFILTERED(fact_delivery[bowler_id]),0,SUMX(FILTER(fact_match,fact_match[match_id] IN matches),IF(fact_match[batting_first] IN teams,fact_match[first_innings_penalty],0)+IF(fact_match[chasing_team] IN teams,fact_match[second_innings_penalty],0)))','Innings penalty awards outside deliveries, for selected matches and batting teams. Included in full totals; not assigned to a player, over or phase.','Matches')
+    add('Total Runs',bat('SUM(fact_delivery[total_runs])')+' + [Innings Penalty Runs]','All regular-innings runs including extras and innings penalty awards. Unassigned penalties are not attributed to a player, over or phase.','Phases')
+    add('Run Rate','DIVIDE([Total Runs],'+bat('SUMX(fact_delivery,INT(fact_delivery[is_legal_ball]))')+'/6)','Total regular-innings runs including extras divided by legal balls / 6. Full totals include innings penalty awards; phase rates include only attributable runs.','Phases','0.00')
+    add('Runs per Match','DIVIDE([Total Runs],[Matches])','Total regular delivery runs per match in the selected scope.','Matches','0.00')
+    add('Avg First-Innings Score','CALCULATE(AVERAGE(fact_match[first_innings_score]),fact_match[is_completed]=TRUE())','Average first-innings total in completed matches, including innings penalty awards. D/L and DLS matches are included and flagged.','Venues','0.00')
+    add('D/L Matches','CALCULATE([Matches],fact_match[is_dl]=TRUE())','Matches whose recorded method is D/L or DLS.','Venues')
+    add('Toss Winner Wins','COUNTROWS(FILTER(fact_match,fact_match[toss_winner]=fact_match[winner] && NOT fact_match[is_no_result] && NOT fact_match[is_tie]))','Completed, non-tied matches won by the toss winner.','Venues')
+    add('Toss Winner Win %','DIVIDE([Toss Winner Wins],[Result Matches])','Toss-winner wins divided by matches with a result. Ties count as not won.','Venues','0.00%')
+    add('Chase Wins','COUNTROWS(FILTER(fact_match,fact_match[chasing_team]=fact_match[winner] && NOT fact_match[is_no_result] && NOT fact_match[is_tie]))','Regular chasing team won a completed non-tied match.','Venues')
+    add('Chase Success %','DIVIDE([Chase Wins],[Result Matches])','Chasing wins divided by matches with a result; ties count as not won.','Venues','0.00%')
+    add('Batting First Wins','COUNTROWS(FILTER(fact_match,fact_match[batting_first]=fact_match[winner] && NOT fact_match[is_no_result] && NOT fact_match[is_tie]))','Batting-first team won a completed non-tied match.','Matches')
+    return rows

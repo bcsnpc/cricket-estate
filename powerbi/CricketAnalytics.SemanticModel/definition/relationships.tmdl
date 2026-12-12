@@ -1,0 +1,126 @@
+relationship 044d6b10-2f48-5ae5-a2ab-2829a10856b3
+	fromColumn: fact_delivery.competition
+	toColumn: dim_competition.competition
+	crossFilteringBehavior: oneDirection
+
+relationship 77cc9fc0-d555-53d0-8c1a-4033c634aab6
+	fromColumn: fact_delivery.season
+	toColumn: dim_season.season
+	crossFilteringBehavior: oneDirection
+
+relationship b944e870-3fcd-53fa-864a-d36622ff50a3
+	fromColumn: fact_delivery.venue_id
+	toColumn: dim_venue.venue_id
+	crossFilteringBehavior: oneDirection
+
+relationship 0cf4bf81-4500-57a7-8dbc-3e092bf87b5f
+	fromColumn: fact_delivery.match_date
+	toColumn: dim_date.match_date
+	crossFilteringBehavior: oneDirection
+
+relationship 0559098b-590b-5937-9579-aaf83b721177
+	fromColumn: fact_delivery.phase
+	toColumn: dim_phase.phase
+	crossFilteringBehavior: oneDirection
+
+relationship e2fbf127-9acf-5e0e-8cdc-b3f064f7a630
+	fromColumn: fact_delivery.batter_id
+	toColumn: dim_player.player_id
+	crossFilteringBehavior: oneDirection
+
+relationship 65647d95-ee22-54a7-b46b-c3ed7202d5ec
+	fromColumn: fact_delivery.bowler_id
+	toColumn: dim_player.player_id
+	crossFilteringBehavior: oneDirection
+	isActive: false
+
+relationship 609bf895-0a08-50e3-a1f8-8250ce1fa0ca
+	fromColumn: fact_delivery.batting_team
+	toColumn: dim_team.team_name
+	crossFilteringBehavior: oneDirection
+
+relationship f3b16a7c-389d-5af7-8b9e-36bfbd8f0bd3
+	fromColumn: fact_delivery.bowling_team
+	toColumn: dim_team.team_name
+	crossFilteringBehavior: oneDirection
+	isActive: false
+
+relationship 9786e947-2c5e-518d-9a0f-e4eec9ce5168
+	fromColumn: fact_batting_innings.competition
+	toColumn: dim_competition.competition
+	crossFilteringBehavior: oneDirection
+
+relationship 9991818a-fb85-573b-83fb-d269cb2092a6
+	fromColumn: fact_batting_innings.season
+	toColumn: dim_season.season
+	crossFilteringBehavior: oneDirection
+
+relationship 72c55dc8-1b7a-540f-83b5-94e8e79b1765
+	fromColumn: fact_batting_innings.venue_id
+	toColumn: dim_venue.venue_id
+	crossFilteringBehavior: oneDirection
+
+relationship a4b9d798-e9c2-548a-9cd8-0a11ed9cddb8
+	fromColumn: fact_batting_innings.match_date
+	toColumn: dim_date.match_date
+	crossFilteringBehavior: oneDirection
+
+relationship c439ec60-2cdc-549b-a272-c9443d8fe310
+	fromColumn: fact_batting_innings.player_id
+	toColumn: dim_player.player_id
+	crossFilteringBehavior: oneDirection
+
+relationship 3b263770-a9d9-51fd-93bd-997372594ac9
+	fromColumn: fact_batting_innings.team_name
+	toColumn: dim_team.team_name
+	crossFilteringBehavior: oneDirection
+
+relationship d0dfd21b-79df-54e3-a388-33963d55a6d9
+	fromColumn: fact_bowling_innings.competition
+	toColumn: dim_competition.competition
+	crossFilteringBehavior: oneDirection
+
+relationship 08b1167c-9fbc-5042-b788-d1a4f6b74f44
+	fromColumn: fact_bowling_innings.season
+	toColumn: dim_season.season
+	crossFilteringBehavior: oneDirection
+
+relationship a283cdce-4e78-53fe-8deb-7e5256bdf627
+	fromColumn: fact_bowling_innings.venue_id
+	toColumn: dim_venue.venue_id
+	crossFilteringBehavior: oneDirection
+
+relationship 20451ca9-cd9e-5b3c-97ad-79aff2bd5829
+	fromColumn: fact_bowling_innings.match_date
+	toColumn: dim_date.match_date
+	crossFilteringBehavior: oneDirection
+
+relationship cfef7228-9cb3-5c51-ac71-38534103f063
+	fromColumn: fact_bowling_innings.player_id
+	toColumn: dim_player.player_id
+	crossFilteringBehavior: oneDirection
+
+relationship 0c6c8d41-a250-5ebc-bb34-e6f696d760c8
+	fromColumn: fact_bowling_innings.team_name
+	toColumn: dim_team.team_name
+	crossFilteringBehavior: oneDirection
+
+relationship 4ec2bec3-9dd8-5b65-9f78-a938cafacc32
+	fromColumn: fact_match.competition
+	toColumn: dim_competition.competition
+	crossFilteringBehavior: oneDirection
+
+relationship ca22c1a0-efd9-5c82-9e94-25184cb91dc8
+	fromColumn: fact_match.season
+	toColumn: dim_season.season
+	crossFilteringBehavior: oneDirection
+
+relationship 7bf6817c-78fb-5584-833b-21ec26ad8426
+	fromColumn: fact_match.venue_id
+	toColumn: dim_venue.venue_id
+	crossFilteringBehavior: oneDirection
+
+relationship 4af07526-1378-5162-95cc-ce106f425bff
+	fromColumn: fact_match.match_date
+	toColumn: dim_date.match_date
+	crossFilteringBehavior: oneDirection

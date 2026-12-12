@@ -1,0 +1,146 @@
+/// Cricsheet fact bowling innings. See the described fields for grain and scorecard rules.
+table 'fact_bowling_innings'
+	lineageTag: 19f4c282-7b6e-5450-bfea-99edab09621a
+
+	/// Cricsheet match identifier from the source JSON file name.
+	column 'match_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: match_id
+		lineageTag: f96ce26c-4027-5546-bccd-3d995b779ec9
+		isHidden
+
+	/// One-based position of the innings in the source match document.
+	column 'innings_number'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: innings_number
+		lineageTag: 366d2efb-a525-556f-81a1-687b2b6cb408
+		isHidden
+
+	/// Cricsheet registry person identifier, preserved across name spellings.
+	column 'player_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: player_id
+		lineageTag: bad5ed28-5aa9-550e-86f8-afa0288a5d19
+		isHidden
+
+	/// Team represented by this player innings or team dimension row.
+	column 'team_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team_name
+		lineageTag: 6185e626-77e3-5797-8721-c283a1693e48
+		isHidden
+
+	/// Opposing team for this batting or bowling innings.
+	column 'opponent'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: opponent
+		lineageTag: a7ba294c-7d6f-533d-8c95-abfd58b06361
+		isHidden
+
+	/// Source competition code: IPL or men T20 internationals.
+	column 'competition'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: competition
+		lineageTag: 156cc92f-0f89-54d8-be2a-857b3a691492
+		isHidden
+
+	/// Season label exactly as supplied by Cricsheet, retained as text.
+	column 'season'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: season
+		lineageTag: 20a88b28-d25c-5a39-8f14-fec1a791761a
+		isHidden
+
+	/// First recorded calendar date of the match, in ISO date form.
+	column 'match_date'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: match_date
+		lineageTag: 591d27ee-3576-5c58-9554-cdad91ed5882
+		isHidden
+
+	/// Canonical venue register identifier, or stable hash when not registered.
+	column 'venue_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_id
+		lineageTag: 5f6cb998-df81-58de-887f-c48b8a5c8c0d
+		isHidden
+
+	/// Bat runs plus wides and no-balls; byes and leg byes excluded.
+	column 'runs_conceded'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: runs_conceded
+		lineageTag: 8e231f03-2244-59b8-b5d3-0df688d4bbaf
+		isHidden
+
+	/// Count of deliveries that are neither wides nor no-balls.
+	column 'legal_balls'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: legal_balls
+		lineageTag: db614891-8102-507c-908d-6e0c83eb3cb2
+		isHidden
+
+	/// Wickets credited to the bowler; run outs, retired and obstruction excluded.
+	column 'bowler_wickets'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: bowler_wickets
+		lineageTag: a5de6a13-3c52-52f8-8df2-9515a98f1f07
+		isHidden
+
+	/// Wides runs recorded at this row grain.
+	column 'wides'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: wides
+		lineageTag: dba81771-eff6-5fbc-9df5-00de8cfcb0f7
+		isHidden
+
+	/// Noballs runs recorded at this row grain.
+	column 'noballs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: noballs
+		lineageTag: f26b2f3f-f771-503c-a3b0-7bba854e32b2
+		isHidden
+
+	/// Byes runs recorded at this row grain.
+	column 'byes'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: byes
+		lineageTag: 2144a64e-511c-568b-8466-fabe16898075
+		isHidden
+
+	/// Legbyes runs recorded at this row grain.
+	column 'legbyes'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: legbyes
+		lineageTag: f7cb5eb9-5561-55e7-99f1-475ad9343de9
+		isHidden
+
+	/// Dot balls recorded at the table grain; missing source text is retained as empty text.
+	column 'dot_balls'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: dot_balls
+		lineageTag: 666680d6-c132-53f1-8633-a38eb8b822c5
+		isHidden
+
+	partition 'fact_bowling_innings' = entity
+		mode: directLake
+		source
+			entityName: fact_bowling_innings
+			schemaName: dbo
+			expressionSource: GoldSource

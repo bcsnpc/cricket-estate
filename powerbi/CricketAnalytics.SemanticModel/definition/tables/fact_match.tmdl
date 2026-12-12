@@ -1,0 +1,298 @@
+/// Cricsheet fact match. See the described fields for grain and scorecard rules.
+table 'fact_match'
+	lineageTag: acca1b02-1df9-573a-8fd4-dd4ab9da7af3
+
+	/// Cricsheet match identifier from the source JSON file name.
+	column 'match_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: match_id
+		lineageTag: dcf23b30-0873-5d2b-8a13-3b8fcab1c770
+		isHidden
+
+	/// Path to this record in the original complete match JSON document.
+	column 'json_path'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: json_path
+		lineageTag: c310c924-2b60-5169-99bf-c4dff9f8daf6
+		isHidden
+
+	/// Identifier of the Azure SQL load batch that supplied the source document.
+	column 'source_batch'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_batch
+		lineageTag: 036e6c45-0e8a-5130-8aee-e893b9f07a65
+		isHidden
+
+	/// Source competition code: IPL or men T20 internationals.
+	column 'competition'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: competition
+		lineageTag: cec0e4a3-8e53-5cd1-a228-6a1048ae6ce8
+		isHidden
+
+	/// Season label exactly as supplied by Cricsheet, retained as text.
+	column 'season'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: season
+		lineageTag: 4bbf7be7-5437-5aec-9483-bf26245d03ca
+		isHidden
+
+	/// First recorded calendar date of the match, in ISO date form.
+	column 'match_date'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: match_date
+		lineageTag: 31457a9c-3609-5c11-9305-2e079d2f3b72
+		isHidden
+
+	/// Canonical venue register identifier, or stable hash when not registered.
+	column 'venue_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_id
+		lineageTag: 77df9605-b9da-56d5-82af-448176f05467
+		isHidden
+
+	/// Canonical venue name from the downloaded Cricsheet venue register.
+	column 'venue_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_name
+		lineageTag: 50c3aa82-87c0-5898-b6ae-6981da6e1e9d
+		isHidden
+
+	/// Venue spelling exactly as recorded in the source match.
+	column 'venue_original'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_original
+		lineageTag: 295ff195-34fc-50a0-83c6-0570693c73ff
+		isHidden
+
+	/// City recorded in the source match; empty when not supplied.
+	column 'city'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+		lineageTag: e8f2644b-dc8b-5894-9e79-00ad2b256899
+		isHidden
+
+	/// First team in the source team list, not necessarily the team batting first.
+	column 'team1'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team1
+		lineageTag: 56c54eee-c81e-5d8b-9117-4c7baf9ed2e1
+		isHidden
+
+	/// Second team in the source team list.
+	column 'team2'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team2
+		lineageTag: 53196a3d-0566-5ebb-ac13-271e4c6bf38d
+		isHidden
+
+	/// Number of legal balls in one over according to the source match.
+	column 'balls_per_over'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: balls_per_over
+		lineageTag: 900f62f1-e024-5a45-9a2c-70bf5f1e1d05
+		isHidden
+
+	/// Event name recorded at the table grain; missing source text is retained as empty text.
+	column 'event_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: event_name
+		lineageTag: 205e8660-d672-5528-9c2d-626c34eb47ca
+		isHidden
+
+	/// Event stage recorded at the table grain; missing source text is retained as empty text.
+	column 'event_stage'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: event_stage
+		lineageTag: e63ef654-031b-5b05-87c5-ac083f07556b
+		isHidden
+
+	/// Scheduled overs recorded at the table grain; missing source text is retained as empty text.
+	column 'scheduled_overs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: scheduled_overs
+		lineageTag: bf73f787-0e4a-5fae-996e-98f2fef1706b
+		isHidden
+
+	/// Source outcome result, or completed when no special result is recorded.
+	column 'result'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: result
+		lineageTag: f1e7f32a-e392-5faa-8b64-cd10e244676a
+		isHidden
+
+	/// Winner recorded by the source; empty if none recorded.
+	column 'winner'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: winner
+		lineageTag: c66b82d6-638f-5ab3-b6dc-38f0d277fed1
+		isHidden
+
+	/// Recorded result method, such as D/L or DLS; empty if absent.
+	column 'method'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+		lineageTag: 5098ce85-8bb8-5427-ad88-f482a095a5d5
+		isHidden
+
+	/// True when the source outcome method is D/L or DLS.
+	column 'is_dl'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_dl
+		lineageTag: a41d2381-a4bd-59fe-9231-f6118915b5c7
+		isHidden
+
+	/// True when source result is no result or abandoned.
+	column 'is_no_result'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_no_result
+		lineageTag: 5e517a0d-eac8-557c-aa25-6f69c036b87e
+		isHidden
+
+	/// True when the source result is a tie, even if a tie-break decided a winner.
+	column 'is_tie'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_tie
+		lineageTag: 2b0de547-7698-5fb1-b5b3-98a6d1349754
+		isHidden
+
+	/// True when an eliminator or bowl-out winner is recorded.
+	column 'is_super_over_decided'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_super_over_decided
+		lineageTag: c29aef8b-63a9-5ad0-8d38-f67e8de3d2aa
+		isHidden
+
+	/// Eliminator winner recorded at the table grain; missing source text is retained as empty text.
+	column 'eliminator_winner'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: eliminator_winner
+		lineageTag: 945e0f07-7e8c-5d2a-b1ad-f03b0ce85623
+		isHidden
+
+	/// Margin runs recorded at the table grain; missing source text is retained as empty text.
+	column 'margin_runs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: margin_runs
+		lineageTag: 32813073-5fe8-5c88-ad57-a6d2d626f5b9
+		isHidden
+
+	/// Margin wickets recorded at the table grain; missing source text is retained as empty text.
+	column 'margin_wickets'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: margin_wickets
+		lineageTag: e3a178f8-c46a-5f83-9896-3a98168c20d5
+		isHidden
+
+	/// Team that won the toss.
+	column 'toss_winner'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: toss_winner
+		lineageTag: edd95b5f-4407-56b8-a7d6-e4c8a44551b8
+		isHidden
+
+	/// Decision made by the toss winner: bat or field.
+	column 'toss_decision'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: toss_decision
+		lineageTag: dc2349df-6919-5ed4-956e-ebf38bd883fd
+		isHidden
+
+	/// Total runs including extras; at match grain also includes innings penalty awards.
+	column 'total_runs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: total_runs
+		lineageTag: 1210397f-df74-52ce-bcf7-2306ce74ff15
+		isHidden
+
+	/// Dismissals excluding retired hurt, including run outs.
+	column 'wickets'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: wickets
+		lineageTag: c9c6be27-6cec-584a-aacd-d6b6925cdf57
+		isHidden
+
+	/// Regular first-innings total including extras and innings penalty awards.
+	column 'first_innings_score'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: first_innings_score
+		lineageTag: 54c80b9d-b9eb-57f8-bf10-92b764465635
+		isHidden
+
+	/// Penalty runs awarded outside deliveries in the first regular innings.
+	column 'first_innings_penalty'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: first_innings_penalty
+		lineageTag: 78c03105-5dea-5627-a5ba-4c895ec53a7a
+		isHidden
+
+	/// Penalty runs awarded outside deliveries in the second regular innings.
+	column 'second_innings_penalty'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: second_innings_penalty
+		lineageTag: 757bac24-1734-5818-8558-c3a607714834
+		isHidden
+
+	/// Team batting in the first regular innings.
+	column 'batting_first'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: batting_first
+		lineageTag: 79056f9f-f919-583e-9d9e-046682e878fb
+		isHidden
+
+	/// Team batting in the second regular innings.
+	column 'chasing_team'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: chasing_team
+		lineageTag: 7608eb7f-99fa-5724-805b-14864703fcde
+		isHidden
+
+	/// True when a first-innings score exists and outcome is not no result or abandoned.
+	column 'is_completed'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_completed
+		lineageTag: 4c9503d3-d758-533b-996e-a45e0173d8d4
+		isHidden
+
+	partition 'fact_match' = entity
+		mode: directLake
+		source
+			entityName: fact_match
+			schemaName: dbo
+			expressionSource: GoldSource

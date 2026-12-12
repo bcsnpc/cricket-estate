@@ -1,0 +1,8 @@
+expression SqlEndpoint = "" meta [IsParameterQuery=true,Type="Text",IsParameterQueryRequired=true]
+	kind: m
+
+expression SqlDatabase = "" meta [IsParameterQuery=true,Type="Text",IsParameterQueryRequired=true]
+	kind: m
+
+expression GoldSource = Sql.Database(SqlEndpoint, SqlDatabase)
+	kind: m

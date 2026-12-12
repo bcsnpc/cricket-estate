@@ -1,0 +1,17 @@
+/// Cricsheet dim season. See the described fields for grain and scorecard rules.
+table 'dim_season'
+	lineageTag: f4dd337c-0f4e-5dd0-87f1-aed0409b2724
+
+	/// Season label exactly as supplied by Cricsheet, retained as text.
+	column 'season'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: season
+		lineageTag: 34cf9046-3d42-5a73-8604-a50613140746
+
+	partition 'dim_season' = entity
+		mode: directLake
+		source
+			entityName: dim_season
+			schemaName: dbo
+			expressionSource: GoldSource

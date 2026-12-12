@@ -1,0 +1,256 @@
+/// Cricsheet dim phase. See the described fields for grain and scorecard rules.
+table 'dim_phase'
+	lineageTag: bf0bb6f6-680a-52be-ae86-d83b40030a41
+
+	/// Powerplay for overs 1–6; Middle for 7–15; Death for 16–20.
+	column 'phase'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phase
+		lineageTag: 2fd24714-c43c-5362-9610-781a9ad6b22f
+
+	/// Runs off the bat in regular innings; super-over runs are excluded.
+	measure 'Runs' = CALCULATE(SUM(fact_delivery[batter_runs]), fact_delivery[is_super_over] = FALSE())
+		displayFolder: Batting
+		lineageTag: cc409c40-9f1a-5388-92b5-2fb3458e7b55
+		formatString: #,##0
+
+	/// Legal balls plus no-balls faced. Wides are excluded. Regular innings only.
+	measure 'Balls Faced' = CALCULATE(SUM(fact_delivery[balls_faced]), fact_delivery[is_super_over] = FALSE())
+		displayFolder: Batting
+		lineageTag: db965321-9b0f-5192-b611-4adf0a99ba40
+		formatString: #,##0
+
+	/// Runs divided by balls faced, multiplied by 100; blank if no balls faced.
+	measure 'Strike Rate' = DIVIDE([Runs],[Balls Faced])*100
+		displayFolder: Batting
+		lineageTag: fc3e6d0b-edad-5e45-bdc1-e3e20bea94d3
+		formatString: 0.00
+
+	/// Batting appearances including a non-striker who never faced a ball. Super overs excluded.
+	measure 'Batting Innings' = COUNTROWS(fact_batting_innings)
+		displayFolder: Batting
+		lineageTag: 86ee3224-83b4-5721-a9a1-a967a4844ab9
+		formatString: #,##0
+
+	/// Times the selected batter was out; retired hurt is not a dismissal. Full-innings grain.
+	measure 'Dismissals' = SUM(fact_batting_innings[dismissals])
+		displayFolder: Batting
+		lineageTag: 35a6b967-1f03-570a-80eb-15029d96ffab
+		formatString: #,##0
+
+	/// Runs per dismissal; blank when there are no dismissals. Full-innings denominator.
+	measure 'Batting Average' = DIVIDE([Runs],[Dismissals])
+		displayFolder: Batting
+		lineageTag: 9d68d14c-1feb-5130-b660-7f5159b217c8
+		formatString: 0.00
+
+	/// Deliveries with four runs off the bat, excluding super overs.
+	measure 'Fours' = CALCULATE(SUMX(fact_delivery,INT(fact_delivery[is_four])), fact_delivery[is_super_over] = FALSE())
+		displayFolder: Batting
+		lineageTag: 2be86a24-8e1a-582b-9dd8-16ee8427c2b5
+		formatString: #,##0
+
+	/// Deliveries with six runs off the bat, excluding super overs.
+	measure 'Sixes' = CALCULATE(SUMX(fact_delivery,INT(fact_delivery[is_six])), fact_delivery[is_super_over] = FALSE())
+		displayFolder: Batting
+		lineageTag: f353ccad-c7b8-5d11-94cc-59e6b1b99afb
+		formatString: #,##0
+
+	/// Runs from fours and sixes divided by all runs off the bat.
+	measure 'Boundary %' = DIVIDE([Fours]*4+[Sixes]*6,[Runs])
+		displayFolder: Batting
+		lineageTag: 955d3f7d-4d33-5f66-ab57-fde51c3a7a5a
+		formatString: 0.00%
+
+	/// Faced balls with no bat runs divided by balls faced; wides excluded. Byes can be batting dots.
+	measure 'Dot Ball % (batting)' = CALCULATE(DIVIDE(SUMX(fact_delivery,INT(fact_delivery[is_batting_dot])),SUM(fact_delivery[balls_faced])), fact_delivery[is_super_over] = FALSE())
+		displayFolder: Batting
+		lineageTag: 46d4060d-c005-5671-9bcc-5033b0f9ac40
+		formatString: 0.00%
+
+	/// Bat runs plus wides and no-balls. Byes, leg byes and penalty runs excluded. Regular innings only.
+	measure 'Runs Conceded' = CALCULATE(SUM(fact_delivery[runs_conceded]), fact_delivery[is_super_over] = FALSE(), CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))
+		displayFolder: Bowling
+		lineageTag: bd7ed636-699e-5296-8a79-ebf03dbcf12f
+		formatString: #,##0
+
+	/// Deliveries excluding wides and no-balls. Regular innings only.
+	measure 'Legal Balls' = CALCULATE(SUMX(fact_delivery,INT(fact_delivery[is_legal_ball])), fact_delivery[is_super_over] = FALSE(), CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))
+		displayFolder: Bowling
+		lineageTag: 0fda8a27-56f8-5abc-8cbd-bbe2cd0c40ff
+		formatString: #,##0
+
+	/// Display of completed overs and remaining legal balls, not a decimal number of overs.
+	measure 'Overs Bowled' = FORMAT(INT([Legal Balls]/6),"0")&"."&FORMAT(MOD([Legal Balls],6),"0")
+		displayFolder: Bowling
+		lineageTag: a53c28e0-689b-53f8-b9c8-be4ce60c93f3
+
+	/// Runs conceded per six legal balls; excludes byes and leg byes.
+	measure 'Economy' = DIVIDE([Runs Conceded],[Legal Balls]/6)
+		displayFolder: Bowling
+		lineageTag: ec6fbfbf-9841-5ac2-990a-a5db2290f053
+		formatString: 0.00
+
+	/// Bowler-credited wickets; run outs, retired dismissals and obstructing the field are excluded.
+	measure 'Bowler Wickets' = CALCULATE(SUM(fact_delivery[bowler_wickets]), fact_delivery[is_super_over] = FALSE(), CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))
+		displayFolder: Bowling
+		lineageTag: 2059e554-f1f8-545c-b0f6-bf4608fd4b67
+		formatString: #,##0
+
+	/// Runs conceded per bowler wicket; blank if no wickets.
+	measure 'Bowling Average' = DIVIDE([Runs Conceded],[Bowler Wickets])
+		displayFolder: Bowling
+		lineageTag: 6d615631-6b52-5ae3-814d-6b446bc893c0
+		formatString: 0.00
+
+	/// Legal balls per bowler wicket; blank if no wickets.
+	measure 'Bowling Strike Rate' = DIVIDE([Legal Balls],[Bowler Wickets])
+		displayFolder: Bowling
+		lineageTag: 1ec85228-5668-5dae-863b-96a6938c731e
+		formatString: 0.00
+
+	/// Legal deliveries with no total runs divided by legal deliveries.
+	measure 'Dot Ball % (bowling)' = CALCULATE(DIVIDE(SUMX(FILTER(fact_delivery,fact_delivery[is_legal_ball]),INT(fact_delivery[is_dot_ball])),SUMX(fact_delivery,INT(fact_delivery[is_legal_ball]))), fact_delivery[is_super_over] = FALSE(), CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))
+		displayFolder: Bowling
+		lineageTag: c1662417-da82-5c83-9fae-9e7fe6c79424
+		formatString: 0.00%
+
+	/// Runs charged as wides in regular innings.
+	measure 'Wides' = CALCULATE(SUM(fact_delivery[wides]), fact_delivery[is_super_over] = FALSE(), CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))
+		displayFolder: Bowling
+		lineageTag: 61540821-c71b-5b10-8a57-b6cf4289b7bb
+		formatString: #,##0
+
+	/// Runs charged as no-balls in regular innings.
+	measure 'No-balls' = CALCULATE(SUM(fact_delivery[noballs]), fact_delivery[is_super_over] = FALSE(), CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))
+		displayFolder: Bowling
+		lineageTag: 26ba25a8-2d59-5cf3-895d-185113c892bf
+		formatString: #,##0
+
+	/// Bye runs; not charged to the bowler.
+	measure 'Byes' = CALCULATE(SUM(fact_delivery[byes]), fact_delivery[is_super_over] = FALSE(), CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))
+		displayFolder: Bowling
+		lineageTag: 09117af2-f629-5df7-be93-1610916ef2f7
+		formatString: #,##0
+
+	/// Leg-bye runs; not charged to the bowler.
+	measure 'Leg byes' = CALCULATE(SUM(fact_delivery[legbyes]), fact_delivery[is_super_over] = FALSE(), CROSSFILTER(dim_player[player_id],fact_delivery[batter_id],NONE), USERELATIONSHIP(dim_player[player_id],fact_delivery[bowler_id]), CROSSFILTER(dim_team[team_name],fact_delivery[batting_team],NONE), USERELATIONSHIP(dim_team[team_name],fact_delivery[bowling_team]))
+		displayFolder: Bowling
+		lineageTag: cdfc894b-c07a-5ca4-a69a-0f0c162eec91
+		formatString: #,##0
+
+	/// Matches played. No-results are included here and counted separately as No Results.
+	measure 'Matches' = COUNTROWS(FILTER(fact_match, NOT ISFILTERED(dim_team[team_name]) || fact_match[team1] IN VALUES(dim_team[team_name]) || fact_match[team2] IN VALUES(dim_team[team_name])))
+		displayFolder: Matches
+		lineageTag: 44ace4cd-2208-5cac-a7a8-81467b330de2
+		formatString: #,##0
+
+	/// Distinct matches with a regular delivery for the batting and bowling team pair.
+	measure 'Head-to-head Matches' = CALCULATE(DISTINCTCOUNT(fact_delivery[match_id]), fact_delivery[is_super_over] = FALSE())
+		displayFolder: Matches
+		lineageTag: a4a171d1-e770-5611-b80e-b36973404bd2
+		formatString: #,##0
+
+	/// Matches recorded as no result or abandoned.
+	measure 'No Results' = CALCULATE([Matches],fact_match[is_no_result]=TRUE())
+		displayFolder: Matches
+		lineageTag: 819d6071-ed06-5175-95f1-8d1cf99e5890
+		formatString: #,##0
+
+	/// Matches with a result; ties remain in the denominator.
+	measure 'Result Matches' = CALCULATE([Matches],fact_match[is_no_result]=FALSE())
+		displayFolder: Matches
+		lineageTag: 93aca5fd-a7fe-5ba4-8c63-3ec4c03d5615
+		formatString: #,##0
+
+	/// Wins for one selected team. Ties are not wins even if a super over decides the match.
+	measure 'Wins' = IF(HASONEVALUE(dim_team[team_name]),CALCULATE(COUNTROWS(fact_match),TREATAS(VALUES(dim_team[team_name]),fact_match[winner]),fact_match[is_tie]=FALSE(),fact_match[is_no_result]=FALSE()))
+		displayFolder: Matches
+		lineageTag: 41db916d-b97b-517a-95fc-51b1b498ef25
+		formatString: #,##0
+
+	/// Selected team wins divided by matches with a result. Excludes no-results and abandoned; ties count as not won.
+	measure 'Win %' = DIVIDE([Wins],[Result Matches])
+		displayFolder: Matches
+		lineageTag: 94e09edf-56cd-5e11-b77a-29f62c387bfc
+		formatString: 0.00%
+
+	/// All dismissals except retired hurt, in regular innings; includes run outs.
+	measure 'Wickets' = CALCULATE(SUM(fact_delivery[dismissals]), fact_delivery[is_super_over] = FALSE())
+		displayFolder: Matches
+		lineageTag: 9dff113b-ff6b-5a66-a93c-130db5a91688
+		formatString: #,##0
+
+	/// Innings penalty awards outside deliveries, for selected matches and batting teams. Included in full totals; not assigned to a player, over or phase.
+	measure 'Innings Penalty Runs' = VAR matches = VALUES(fact_delivery[match_id]) VAR teams = VALUES(fact_delivery[batting_team]) RETURN IF(ISFILTERED(dim_phase[phase]) || ISFILTERED(fact_delivery[phase]) || ISFILTERED(fact_delivery[over_number]) || ISCROSSFILTERED(dim_player[player_id]) || ISFILTERED(fact_delivery[batter_id]) || ISFILTERED(fact_delivery[bowler_id]),0,SUMX(FILTER(fact_match,fact_match[match_id] IN matches),IF(fact_match[batting_first] IN teams,fact_match[first_innings_penalty],0)+IF(fact_match[chasing_team] IN teams,fact_match[second_innings_penalty],0)))
+		displayFolder: Matches
+		lineageTag: a1389d13-4670-5d68-bbc6-cc4e76a7d0c3
+		formatString: #,##0
+
+	/// All regular-innings runs including extras and innings penalty awards. Unassigned penalties are not attributed to a player, over or phase.
+	measure 'Total Runs' = CALCULATE(SUM(fact_delivery[total_runs]), fact_delivery[is_super_over] = FALSE()) + [Innings Penalty Runs]
+		displayFolder: Phases
+		lineageTag: 4d06cc35-4b00-5375-9a50-7924574fdf90
+		formatString: #,##0
+
+	/// Total regular-innings runs including extras divided by legal balls / 6. Full totals include innings penalty awards; phase rates include only attributable runs.
+	measure 'Run Rate' = DIVIDE([Total Runs],CALCULATE(SUMX(fact_delivery,INT(fact_delivery[is_legal_ball])), fact_delivery[is_super_over] = FALSE())/6)
+		displayFolder: Phases
+		lineageTag: 04f33f7f-bad0-5042-a11e-7c7165281ec3
+		formatString: 0.00
+
+	/// Total regular delivery runs per match in the selected scope.
+	measure 'Runs per Match' = DIVIDE([Total Runs],[Matches])
+		displayFolder: Matches
+		lineageTag: 1183b204-3fa3-5ff4-ad7b-5e46dcffd1e5
+		formatString: 0.00
+
+	/// Average first-innings total in completed matches, including innings penalty awards. D/L and DLS matches are included and flagged.
+	measure 'Avg First-Innings Score' = CALCULATE(AVERAGE(fact_match[first_innings_score]),fact_match[is_completed]=TRUE())
+		displayFolder: Venues
+		lineageTag: 04774453-7c56-54ca-ba04-76809d768afb
+		formatString: 0.00
+
+	/// Matches whose recorded method is D/L or DLS.
+	measure 'D/L Matches' = CALCULATE([Matches],fact_match[is_dl]=TRUE())
+		displayFolder: Venues
+		lineageTag: 17986f71-369c-5079-a33f-744e16d92107
+		formatString: #,##0
+
+	/// Completed, non-tied matches won by the toss winner.
+	measure 'Toss Winner Wins' = COUNTROWS(FILTER(fact_match,fact_match[toss_winner]=fact_match[winner] && NOT fact_match[is_no_result] && NOT fact_match[is_tie]))
+		displayFolder: Venues
+		lineageTag: a016ab2e-e01e-5324-9071-89898c5bbb9e
+		formatString: #,##0
+
+	/// Toss-winner wins divided by matches with a result. Ties count as not won.
+	measure 'Toss Winner Win %' = DIVIDE([Toss Winner Wins],[Result Matches])
+		displayFolder: Venues
+		lineageTag: c8fa8f48-4466-5116-acd1-f6be6ab59e44
+		formatString: 0.00%
+
+	/// Regular chasing team won a completed non-tied match.
+	measure 'Chase Wins' = COUNTROWS(FILTER(fact_match,fact_match[chasing_team]=fact_match[winner] && NOT fact_match[is_no_result] && NOT fact_match[is_tie]))
+		displayFolder: Venues
+		lineageTag: 201bfa7f-3272-5bba-9694-f6ad7bdde7d4
+		formatString: #,##0
+
+	/// Chasing wins divided by matches with a result; ties count as not won.
+	measure 'Chase Success %' = DIVIDE([Chase Wins],[Result Matches])
+		displayFolder: Venues
+		lineageTag: 2f7e4fb6-c5e4-52b9-b3dd-6a4a2466d2a4
+		formatString: 0.00%
+
+	/// Batting-first team won a completed non-tied match.
+	measure 'Batting First Wins' = COUNTROWS(FILTER(fact_match,fact_match[batting_first]=fact_match[winner] && NOT fact_match[is_no_result] && NOT fact_match[is_tie]))
+		displayFolder: Matches
+		lineageTag: 53036e86-139e-5939-a98f-38c50eb26943
+		formatString: #,##0
+
+	partition 'dim_phase' = entity
+		mode: directLake
+		source
+			entityName: dim_phase
+			schemaName: dbo
+			expressionSource: GoldSource

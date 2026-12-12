@@ -1,0 +1,31 @@
+/// Cricsheet dim venue. See the described fields for grain and scorecard rules.
+table 'dim_venue'
+	lineageTag: c39abacc-e6e2-56aa-9d3d-baeb0b820a35
+
+	/// Canonical venue register identifier, or stable hash when not registered.
+	column 'venue_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_id
+		lineageTag: dc4c01fe-3af2-5f22-b32a-26863a38e8aa
+
+	/// Canonical venue name from the downloaded Cricsheet venue register.
+	column 'venue_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_name
+		lineageTag: 2d88116c-e1c3-58ec-a73e-ce57c97f646a
+
+	/// City recorded in the source match; empty when not supplied.
+	column 'city'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+		lineageTag: fedee234-c55f-5287-b25d-ea5d4f9c9cc8
+
+	partition 'dim_venue' = entity
+		mode: directLake
+		source
+			entityName: dim_venue
+			schemaName: dbo
+			expressionSource: GoldSource

@@ -1,0 +1,24 @@
+/// Cricsheet dim player. See the described fields for grain and scorecard rules.
+table 'dim_player'
+	lineageTag: 7e56bd44-aaaa-5b2f-aea2-363b130e48c6
+
+	/// Cricsheet registry person identifier, preserved across name spellings.
+	column 'player_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: player_id
+		lineageTag: f67b7423-41ad-547e-8b68-90aab4c64437
+
+	/// Unique display name from the People register, falling back to source spelling.
+	column 'player_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: player_name
+		lineageTag: 61d6cbe5-1a8c-5ba8-9b53-8f900773a1b7
+
+	partition 'dim_player' = entity
+		mode: directLake
+		source
+			entityName: dim_player
+			schemaName: dbo
+			expressionSource: GoldSource

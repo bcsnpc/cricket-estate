@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "tables": {
+    "matches": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "'$.info'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 41,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "venues": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "'$.info.venue'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 44,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "toss": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "'$.info.toss'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 52,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "results": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "'$.info.outcome'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 53,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "dq_results": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "'$'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 105,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "match_teams": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "f'$.info.teams[{index}]'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 45,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "people": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "'$.info.registry.people.' + name",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 55,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "innings": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "f'$.innings[{innings_index}]'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 100,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "playing_xis": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "f'$.info.players.{team}[{index}]'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 48,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "officials": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "f'$.info.officials.{category}[{index}]'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 50,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "deliveries": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "path",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 82,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "extras": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "path + '.extras.' + kind",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 89,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "wickets": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "wicketpath",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 92,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    },
+    "fielders": {
+      "source": "src.match_document.document",
+      "bronze": "match_document.document",
+      "producer": "nb_silver_parse",
+      "path_expression": "wicketpath + f'.fielders[{fi}]'",
+      "code_file": "notebooks/cricket_parse.py",
+      "line": 97,
+      "trace_columns": [
+        "match_id",
+        "json_path",
+        "source_batch"
+      ],
+      "qualification": "Declared parser provenance; json_path on each produced row resolves the actual source location."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	discourageImplicitMeasures
+
+ref table 'dim_player'
+
+ref table 'dim_team'
+
+ref table 'dim_venue'
+
+ref table 'dim_competition'
+
+ref table 'dim_season'
+
+ref table 'dim_date'
+
+ref table 'dim_phase'
+
+ref table 'fact_delivery'
+
+ref table 'fact_batting_innings'
+
+ref table 'fact_bowling_innings'
+
+ref table 'fact_match'

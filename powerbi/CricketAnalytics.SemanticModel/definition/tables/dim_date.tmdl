@@ -1,0 +1,31 @@
+/// Cricsheet dim date. See the described fields for grain and scorecard rules.
+table 'dim_date'
+	lineageTag: 5904e827-5f95-56bf-9182-0c3183c3e8e4
+
+	/// First recorded calendar date of the match, in ISO date form.
+	column 'match_date'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: match_date
+		lineageTag: da1b8a92-c7a8-577d-bc7a-cd723fcfd123
+
+	/// Calendar year recorded at the table grain; missing source text is retained as empty text.
+	column 'calendar_year'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: calendar_year
+		lineageTag: 231e444b-117f-5d73-bdc2-f8b921e1c4e1
+
+	/// Calendar month recorded at the table grain; missing source text is retained as empty text.
+	column 'calendar_month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: calendar_month
+		lineageTag: 42a5391f-7215-5247-9cd5-f285dab294cc
+
+	partition 'dim_date' = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: GoldSource

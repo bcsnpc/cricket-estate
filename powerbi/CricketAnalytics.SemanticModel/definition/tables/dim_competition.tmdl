@@ -1,0 +1,24 @@
+/// Cricsheet dim competition. See the described fields for grain and scorecard rules.
+table 'dim_competition'
+	lineageTag: bb1dfc9d-fe60-521a-aa33-33154c6e0e8d
+
+	/// Source competition code: IPL or men T20 internationals.
+	column 'competition'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: competition
+		lineageTag: ca650c32-687f-5b41-9bd4-51605e137a88
+
+	/// Competition name recorded at the table grain; missing source text is retained as empty text.
+	column 'competition_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: competition_name
+		lineageTag: 070e922f-ecf5-5211-9adf-2337f2f0eabf
+
+	partition 'dim_competition' = entity
+		mode: directLake
+		source
+			entityName: dim_competition
+			schemaName: dbo
+			expressionSource: GoldSource

@@ -1,0 +1,544 @@
+{
+  "dim_player": {
+    "player_id": [
+      "string",
+      "Cricsheet registry person identifier, preserved across name spellings."
+    ],
+    "player_name": [
+      "string",
+      "Unique display name from the People register, falling back to source spelling."
+    ]
+  },
+  "dim_team": {
+    "team_name": [
+      "string",
+      "Team represented by this player innings or team dimension row."
+    ]
+  },
+  "dim_venue": {
+    "venue_id": [
+      "string",
+      "Canonical venue register identifier, or stable hash when not registered."
+    ],
+    "venue_name": [
+      "string",
+      "Canonical venue name from the downloaded Cricsheet venue register."
+    ],
+    "city": [
+      "string",
+      "City recorded in the source match; empty when not supplied."
+    ]
+  },
+  "dim_competition": {
+    "competition": [
+      "string",
+      "Source competition code: IPL or men T20 internationals."
+    ],
+    "competition_name": [
+      "string",
+      "Competition name recorded at the table grain; missing source text is retained as empty text."
+    ]
+  },
+  "dim_season": {
+    "season": [
+      "string",
+      "Season label exactly as supplied by Cricsheet, retained as text."
+    ]
+  },
+  "dim_date": {
+    "match_date": [
+      "string",
+      "First recorded calendar date of the match, in ISO date form."
+    ],
+    "calendar_year": [
+      "string",
+      "Calendar year recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "calendar_month": [
+      "string",
+      "Calendar month recorded at the table grain; missing source text is retained as empty text."
+    ]
+  },
+  "dim_phase": {
+    "phase": [
+      "string",
+      "Powerplay for overs 1\u20136; Middle for 7\u201315; Death for 16\u201320."
+    ]
+  },
+  "fact_delivery": {
+    "match_id": [
+      "string",
+      "Cricsheet match identifier from the source JSON file name."
+    ],
+    "json_path": [
+      "string",
+      "Path to this record in the original complete match JSON document."
+    ],
+    "source_batch": [
+      "string",
+      "Identifier of the Azure SQL load batch that supplied the source document."
+    ],
+    "competition": [
+      "string",
+      "Source competition code: IPL or men T20 internationals."
+    ],
+    "season": [
+      "string",
+      "Season label exactly as supplied by Cricsheet, retained as text."
+    ],
+    "match_date": [
+      "string",
+      "First recorded calendar date of the match, in ISO date form."
+    ],
+    "venue_id": [
+      "string",
+      "Canonical venue register identifier, or stable hash when not registered."
+    ],
+    "venue_name": [
+      "string",
+      "Canonical venue name from the downloaded Cricsheet venue register."
+    ],
+    "venue_original": [
+      "string",
+      "Venue spelling exactly as recorded in the source match."
+    ],
+    "city": [
+      "string",
+      "City recorded in the source match; empty when not supplied."
+    ],
+    "team1": [
+      "string",
+      "First team in the source team list, not necessarily the team batting first."
+    ],
+    "team2": [
+      "string",
+      "Second team in the source team list."
+    ],
+    "balls_per_over": [
+      "int64",
+      "Number of legal balls in one over according to the source match."
+    ],
+    "innings_number": [
+      "int64",
+      "One-based position of the innings in the source match document."
+    ],
+    "is_super_over": [
+      "boolean",
+      "True for a tie-break super-over innings."
+    ],
+    "batting_team": [
+      "string",
+      "Team batting in this innings."
+    ],
+    "bowling_team": [
+      "string",
+      "Team bowling in this innings."
+    ],
+    "delivery_id": [
+      "string",
+      "Stable key of match, innings, over, ball and sequence."
+    ],
+    "over_number": [
+      "int64",
+      "One-based over number within the innings."
+    ],
+    "ball_number": [
+      "int64",
+      "Next legal ball position within the over; illegal deliveries can share it."
+    ],
+    "sequence": [
+      "int64",
+      "One-based actual delivery sequence within the source over."
+    ],
+    "phase": [
+      "string",
+      "Powerplay for overs 1\u20136; Middle for 7\u201315; Death for 16\u201320."
+    ],
+    "batter_id": [
+      "string",
+      "Cricsheet identifier of the striker facing this delivery."
+    ],
+    "bowler_id": [
+      "string",
+      "Cricsheet identifier of the bowler delivering this ball."
+    ],
+    "non_striker_id": [
+      "string",
+      "Cricsheet identifier of the batter at the non-striker end."
+    ],
+    "batter_name": [
+      "string",
+      "Striker name as recorded on this delivery."
+    ],
+    "bowler_name": [
+      "string",
+      "Bowler name as recorded on this delivery."
+    ],
+    "batter_runs": [
+      "int64",
+      "Runs off the bat on this delivery."
+    ],
+    "extras_runs": [
+      "int64",
+      "All extras recorded in the delivery runs object."
+    ],
+    "total_runs": [
+      "int64",
+      "Total runs including extras; at match grain also includes innings penalty awards."
+    ],
+    "wides": [
+      "int64",
+      "Wides runs recorded at this row grain."
+    ],
+    "noballs": [
+      "int64",
+      "Noballs runs recorded at this row grain."
+    ],
+    "byes": [
+      "int64",
+      "Byes runs recorded at this row grain."
+    ],
+    "legbyes": [
+      "int64",
+      "Legbyes runs recorded at this row grain."
+    ],
+    "penalty": [
+      "int64",
+      "Penalty runs recorded at this row grain."
+    ],
+    "is_legal_ball": [
+      "boolean",
+      "True when the delivery is neither a wide nor a no-ball."
+    ],
+    "is_wide": [
+      "boolean",
+      "True when wides are recorded on the delivery."
+    ],
+    "is_noball": [
+      "boolean",
+      "True when no-ball extras are recorded on the delivery."
+    ],
+    "is_bye": [
+      "boolean",
+      "True when bye extras are recorded on the delivery."
+    ],
+    "is_legbye": [
+      "boolean",
+      "True when leg-bye extras are recorded on the delivery."
+    ],
+    "is_four": [
+      "boolean",
+      "True for four runs off the bat unless marked as non-boundary runs."
+    ],
+    "is_six": [
+      "boolean",
+      "True for six runs off the bat unless marked as non-boundary runs."
+    ],
+    "is_non_boundary": [
+      "boolean",
+      "True when the source explicitly marks bat runs as not from a boundary."
+    ],
+    "is_dot_ball": [
+      "boolean",
+      "True when no total runs, including extras, are recorded on the delivery."
+    ],
+    "is_batting_dot": [
+      "boolean",
+      "True for a faced non-wide delivery with no runs off the bat."
+    ],
+    "balls_faced": [
+      "int64",
+      "Faced legal deliveries plus no-balls; wides excluded."
+    ],
+    "runs_conceded": [
+      "int64",
+      "Bat runs plus wides and no-balls; byes and leg byes excluded."
+    ],
+    "dismissals": [
+      "int64",
+      "Times out, excluding retired hurt. At batting innings grain belongs to player out."
+    ],
+    "bowler_wickets": [
+      "int64",
+      "Wickets credited to the bowler; run outs, retired and obstruction excluded."
+    ]
+  },
+  "fact_batting_innings": {
+    "match_id": [
+      "string",
+      "Cricsheet match identifier from the source JSON file name."
+    ],
+    "innings_number": [
+      "int64",
+      "One-based position of the innings in the source match document."
+    ],
+    "player_id": [
+      "string",
+      "Cricsheet registry person identifier, preserved across name spellings."
+    ],
+    "team_name": [
+      "string",
+      "Team represented by this player innings or team dimension row."
+    ],
+    "opponent": [
+      "string",
+      "Opposing team for this batting or bowling innings."
+    ],
+    "competition": [
+      "string",
+      "Source competition code: IPL or men T20 internationals."
+    ],
+    "season": [
+      "string",
+      "Season label exactly as supplied by Cricsheet, retained as text."
+    ],
+    "match_date": [
+      "string",
+      "First recorded calendar date of the match, in ISO date form."
+    ],
+    "venue_id": [
+      "string",
+      "Canonical venue register identifier, or stable hash when not registered."
+    ],
+    "runs": [
+      "int64",
+      "Runs at the row grain: batting runs in batting facts, extra runs in extras."
+    ],
+    "balls_faced": [
+      "int64",
+      "Faced legal deliveries plus no-balls; wides excluded."
+    ],
+    "fours": [
+      "int64",
+      "Fours recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "sixes": [
+      "int64",
+      "Sixes recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "dot_balls": [
+      "int64",
+      "Dot balls recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "dismissals": [
+      "int64",
+      "Times out, excluding retired hurt. At batting innings grain belongs to player out."
+    ]
+  },
+  "fact_bowling_innings": {
+    "match_id": [
+      "string",
+      "Cricsheet match identifier from the source JSON file name."
+    ],
+    "innings_number": [
+      "int64",
+      "One-based position of the innings in the source match document."
+    ],
+    "player_id": [
+      "string",
+      "Cricsheet registry person identifier, preserved across name spellings."
+    ],
+    "team_name": [
+      "string",
+      "Team represented by this player innings or team dimension row."
+    ],
+    "opponent": [
+      "string",
+      "Opposing team for this batting or bowling innings."
+    ],
+    "competition": [
+      "string",
+      "Source competition code: IPL or men T20 internationals."
+    ],
+    "season": [
+      "string",
+      "Season label exactly as supplied by Cricsheet, retained as text."
+    ],
+    "match_date": [
+      "string",
+      "First recorded calendar date of the match, in ISO date form."
+    ],
+    "venue_id": [
+      "string",
+      "Canonical venue register identifier, or stable hash when not registered."
+    ],
+    "runs_conceded": [
+      "int64",
+      "Bat runs plus wides and no-balls; byes and leg byes excluded."
+    ],
+    "legal_balls": [
+      "int64",
+      "Count of deliveries that are neither wides nor no-balls."
+    ],
+    "bowler_wickets": [
+      "int64",
+      "Wickets credited to the bowler; run outs, retired and obstruction excluded."
+    ],
+    "wides": [
+      "int64",
+      "Wides runs recorded at this row grain."
+    ],
+    "noballs": [
+      "int64",
+      "Noballs runs recorded at this row grain."
+    ],
+    "byes": [
+      "int64",
+      "Byes runs recorded at this row grain."
+    ],
+    "legbyes": [
+      "int64",
+      "Legbyes runs recorded at this row grain."
+    ],
+    "dot_balls": [
+      "int64",
+      "Dot balls recorded at the table grain; missing source text is retained as empty text."
+    ]
+  },
+  "fact_match": {
+    "match_id": [
+      "string",
+      "Cricsheet match identifier from the source JSON file name."
+    ],
+    "json_path": [
+      "string",
+      "Path to this record in the original complete match JSON document."
+    ],
+    "source_batch": [
+      "string",
+      "Identifier of the Azure SQL load batch that supplied the source document."
+    ],
+    "competition": [
+      "string",
+      "Source competition code: IPL or men T20 internationals."
+    ],
+    "season": [
+      "string",
+      "Season label exactly as supplied by Cricsheet, retained as text."
+    ],
+    "match_date": [
+      "string",
+      "First recorded calendar date of the match, in ISO date form."
+    ],
+    "venue_id": [
+      "string",
+      "Canonical venue register identifier, or stable hash when not registered."
+    ],
+    "venue_name": [
+      "string",
+      "Canonical venue name from the downloaded Cricsheet venue register."
+    ],
+    "venue_original": [
+      "string",
+      "Venue spelling exactly as recorded in the source match."
+    ],
+    "city": [
+      "string",
+      "City recorded in the source match; empty when not supplied."
+    ],
+    "team1": [
+      "string",
+      "First team in the source team list, not necessarily the team batting first."
+    ],
+    "team2": [
+      "string",
+      "Second team in the source team list."
+    ],
+    "balls_per_over": [
+      "int64",
+      "Number of legal balls in one over according to the source match."
+    ],
+    "event_name": [
+      "string",
+      "Event name recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "event_stage": [
+      "string",
+      "Event stage recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "scheduled_overs": [
+      "int64",
+      "Scheduled overs recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "result": [
+      "string",
+      "Source outcome result, or completed when no special result is recorded."
+    ],
+    "winner": [
+      "string",
+      "Winner recorded by the source; empty if none recorded."
+    ],
+    "method": [
+      "string",
+      "Recorded result method, such as D/L or DLS; empty if absent."
+    ],
+    "is_dl": [
+      "boolean",
+      "True when the source outcome method is D/L or DLS."
+    ],
+    "is_no_result": [
+      "boolean",
+      "True when source result is no result or abandoned."
+    ],
+    "is_tie": [
+      "boolean",
+      "True when the source result is a tie, even if a tie-break decided a winner."
+    ],
+    "is_super_over_decided": [
+      "boolean",
+      "True when an eliminator or bowl-out winner is recorded."
+    ],
+    "eliminator_winner": [
+      "string",
+      "Eliminator winner recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "margin_runs": [
+      "int64",
+      "Margin runs recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "margin_wickets": [
+      "int64",
+      "Margin wickets recorded at the table grain; missing source text is retained as empty text."
+    ],
+    "toss_winner": [
+      "string",
+      "Team that won the toss."
+    ],
+    "toss_decision": [
+      "string",
+      "Decision made by the toss winner: bat or field."
+    ],
+    "total_runs": [
+      "int64",
+      "Total runs including extras; at match grain also includes innings penalty awards."
+    ],
+    "wickets": [
+      "int64",
+      "Dismissals excluding retired hurt, including run outs."
+    ],
+    "first_innings_score": [
+      "int64",
+      "Regular first-innings total including extras and innings penalty awards."
+    ],
+    "first_innings_penalty": [
+      "int64",
+      "Penalty runs awarded outside deliveries in the first regular innings."
+    ],
+    "second_innings_penalty": [
+      "int64",
+      "Penalty runs awarded outside deliveries in the second regular innings."
+    ],
+    "batting_first": [
+      "string",
+      "Team batting in the first regular innings."
+    ],
+    "chasing_team": [
+      "string",
+      "Team batting in the second regular innings."
+    ],
+    "is_completed": [
+      "boolean",
+      "True when a first-innings score exists and outcome is not no result or abandoned."
+    ]
+  }
+}

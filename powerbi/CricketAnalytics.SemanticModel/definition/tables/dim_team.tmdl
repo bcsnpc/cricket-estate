@@ -1,0 +1,17 @@
+/// Cricsheet dim team. See the described fields for grain and scorecard rules.
+table 'dim_team'
+	lineageTag: 74b48841-ea0f-5ea5-81e5-0d461f5d0644
+
+	/// Team represented by this player innings or team dimension row.
+	column 'team_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team_name
+		lineageTag: b1747a22-2c52-59e6-8eff-982f6333d14b
+
+	partition 'dim_team' = entity
+		mode: directLake
+		source
+			entityName: dim_team
+			schemaName: dbo
+			expressionSource: GoldSource
